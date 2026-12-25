@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국어 단어장</title>
+<meta name="claude:search" content="Тренажёр корейских слов для начинающих по учебнику Соульдэ, уроки 1–4. Выберите урок и тренируйтесь: карточки, выбор перевода, аудирование, письмо. Слова с ошибками возвращаются чаще. Милый пастельный стиль, работает на телефоне.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4f1;--card:#fffdfb;--ink:#3d2c3a;--mute:#8a7482;--pink:#ff8fa9;--pink2:#ffe1e8;--mint:#c4ecdb;--butter:#ffecb0;--ok:#1f8a5b;--bad:#cf3d63;--line:#f0c9d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#251c24;--card:#322631;--ink:#f8e9ef;--mute:#b99ba9;--pink:#ff9db5;--pink2:#4d3040;--mint:#2c4a3f;--butter:#554820;--ok:#6fd4a4;--bad:#ff8aa6;--line:#5a4153}}
+:root[data-theme="dark"]{--bg:#251c24;--card:#322631;--ink:#f8e9ef;--mute:#b99ba9;--pink:#ff9db5;--pink2:#4d3040;--mint:#2c4a3f;--butter:#554820;--ok:#6fd4a4;--bad:#ff8aa6;--line:#5a4153}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1{font:34px/1.1 "Jua","Noto Sans KR",system-ui,sans-serif;margin:6px 0 2px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;line-height:1.2;text-align:left}
+.chip small{display:block;color:var(--mute);font-size:12px}
+.chip.on{background:var(--pink2);border-color:var(--pink)}
+.modes .chip{padding:6px 12px;font-size:14px}
+.modes .chip.on{background:var(--butter);border-color:#e8c458}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.stage{background:var(--card);border:3px dashed var(--line);border-radius:26px;padding:22px 18px;min-height:300px;text-align:center;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.big{font:40px/1.25 "Jua","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.big.ru{font-family:"Noto Sans KR",system-ui,sans-serif;font-size:28px;font-weight:700}
+.ans{font-size:24px;font-weight:700;color:var(--ok);min-height:34px}
+button{font:inherit}
+.btn{border:0;border-radius:16px;padding:12px 18px;font-weight:700;background:var(--pink);color:#3d1b27;cursor:pointer;font-size:16px}
+.btn.alt{background:var(--mint);color:var(--ink)}
+.btn.ghost{background:var(--pink2);color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:13px 12px;font-size:19px;cursor:pointer}
+.opt.good{background:var(--mint);border-color:var(--ok)}
+.opt.bad{background:var(--pink2);border-color:var(--bad)}
+input{font:24px "Jua","Noto Sans KR",system-ui,sans-serif;text-align:center;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--bg);color:var(--ink);width:100%}
+.fb{font-weight:700;min-height:26px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.vbox{margin-top:10px;font-size:14px;color:var(--mute)}.vbox select{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:6px 8px;max-width:220px}
+.stat{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>🌸 한국어 단어장</h1>
+<p class="sub">Соульдэ 1А. Выберите урок и способ тренировки.</p>
+<div class="chips" id="lessons"></div>
+<div class="chips modes" id="modes"></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<p class="stat" id="stat"></p>
+<p class="stat" id="note" role="status"></p>
+<div class="row vbox" id="vbox" hidden><label>Голос <select id="vsel"></select></label><label>Темп <select id="vrate"><option value=".7">медленно</option><option value=".85" selected>спокойно</option><option value="1">обычно</option></select></label></div>
+</main>
+<script>
+const L={
+"1":{t:"1과 안녕하세요?",e:"👋",d:`한국|Корея
+중국|Китай
+일본|Япония
+태국|Таиланд
+영국|Великобритания
+미국|США
+프랑스|Франция
+러시아|Россия
+몽골|Монголия
+호주|Австралия
+캐나다|Канада
+베트남|Вьетнам
+독일|Германия
+필리핀|Филиппины
+선생님|Учитель
+학생|Ученик / студент
+의사|Врач
+회사원|Офисный работник
+요리사|Повар
+기자|Журналист
+가수|Певец
+군인|Военный
+은행원|Банковский работник
+영화배우|Киноактёр
+주부|Домохозяйка
+변호사|Адвокат
+안녕하세요?|Здравствуйте
+만나서 반갑습니다|Приятно познакомиться
+반가워요|Приятно (неформально)
+저도 만나서 반갑습니다|Мне тоже приятно познакомиться
+안녕히 계세요|До свидания (говорит уходящий)
+안녕히 가세요|До свидания (говорит остающийся)`},
+"2":{t:"2과 이거는 뭐예요?",e:"🎒",d:`책상|Парта
+의자|Стул
+책|Книга
+공책|Тетрадь
+볼펜|Ручка
+연필|Карандаш
+가방|Сумка
+지우개|Ластик
+칠판|Школьная доска
+자|Линейка
+사전|Словарь
+전자사전|Электронный словарь
+지도|Карта
+필통|Пенал
+교과서|Учебник
+탁자|Кофейный столик
+침대|Кровать
+소파|Диван
+책장|Книжный шкаф
+옷장|Шкаф для одежды
+옷걸이|Вешалка
+화장대|Туалетный столик
+냉장고|Холодильник
+에어컨|Кондиционер
+창문|Окно
+문|Дверь
+텔레비전|Телевизор
+컴퓨터|Компьютер
+노트북|Ноутбук
+시계|Часы
+우산|Зонт
+핸드폰|Мобильный телефон
+휴대폰|Мобильный телефон (формально)
+전화|Звонок
+잡지|Журнал
+지갑|Кошелёк
+열쇠|Ключи
+카메라|Камера
+안경|Очки
+신문|Газета
+모자|Головной убор`},
+"3":{t:"3과 한국어를 공부해요",e:"📚",d:`하다|Делать
+공부하다|Учиться
+운동하다|Заниматься спортом
+숙제하다|Делать домашку
+일하다|Работать
+전화하다|Звонить
+이야기하다|Разговаривать
+자다|Спать
+사다|Покупать
+옷|Одежда
+바지|Брюки
+읽다|Читать
+먹다|Есть
+밥|Рис (еда)
+빵|Хлеб
+마시다|Пить
+커피|Кофе
+차|Чай
+보다|Смотреть
+영화|Фильм
+입다|Надевать
+쉬다|Отдыхать
+만나다|Встречаться, встречать
+친구|Друг
+기다리다|Ждать
+배우다|Изучать
+한국어|Корейский язык
+태권도|Тхэквондо
+가르치다|Преподавать
+오늘|Сегодня
+내일|Завтра
+주말에|На выходных
+매일|Каждый день
+이번 주에|На этой неделе
+지금|Сейчас
+보통|Обычно
+요즘|В последнее время`},
+"4":{t:"4과 어디에 있어요?",e:"🏫",d:`기숙사|Общежитие
+교실|Класс, аудитория
+식당|Столовая, ресторан
+식사하다|Принимать пищу
+아침|Утро, завтрак
+점심|Обед
+저녁|Вечер, ужин
+도서관|Библиотека
+책을 빌리다|Брать книги в библиотеке
+화장실|Туалет
+서점|Книжный магазин
+집|Дом
+백화점|Универмаг
+시장|Рынок
+공원|Парк
+커피숍|Кофейня
+극장|Театр, кинотеатр
+영화관|Кинотеатр
+학교|Школа
+대학교|Университет
+회사|Компания
+공항|Аэропорт
+우체국|Почта
+편지를 보내다|Отправлять письмо
+대사관|Посольство
+비자를 받다|Получать визу
+은행|Банк
+돈을 찾다|Снимать деньги
+돈을 보내다|Отправлять деньги
+가게|Магазин
+과일 가게|Магазин фруктов
+약국|Аптека
+병원|Больница
+미용실|Салон красоты
+고향|Родной город
+편의점|Круглосуточный магазин
+앞|Перед, впереди
+옆|Рядом, сбоку`}
+};
+const $=s=>document.querySelector(s);
+Object.values(L).forEach(o=>o.w=o.d.trim().split("\n").map(l=>{const[k,r]=l.split("|");return{k,r}}));
+const ALL=Object.values(L).flatMap(o=>o.w);
+let S={};try{S=JSON.parse(localStorage.getItem("kw5")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("kw5",JSON.stringify(S))}catch(e){}};
+const st=k=>S[k]||(S[k]={s:0,m:0});
+let lesson="1",mode="card",cur=null,last=null,shown=false,ok=0,no=0;
+const mist=()=>ALL.filter((w,i,a)=>S[w.k]&&S[w.k].m&&S[w.k].s<3&&a.findIndex(x=>x.k==w.k)==i);
+const words=()=>lesson=="m"?mist():L[lesson].w;
+const MODES=[["card","🃏 Карточки"],["ko","한 → рус"],["ru","рус → 한"],["listen","🎧 Слушать"],["write","✍️ Писать"]];
+function chips(){
+ let h="";
+ for(const k in L){const w=L[k].w,d=w.filter(x=>st(x.k).s>=3).length;
+  h+=`<button class="chip ${lesson==k?"on":""}" data-l="${k}">${L[k].e} ${L[k].t}<small>выучено ${d} из ${w.length}</small></button>`}
+ h+=`<button class="chip ${lesson=="m"?"on":""}" data-l="m">🔁 Мои ошибки<small>${mist().length} слов</small></button>`;
+ $("#lessons").innerHTML=h;
+ $("#modes").innerHTML=MODES.map(m=>`<button class="chip ${mode==m[0]?"on":""}" data-m="${m[0]}">${m[1]}</button>`).join("");
+ $("#stat").textContent=`Сейчас: верно ${ok}, ошибок ${no}`;
+}
+function pick(){
+ const W=words();if(!W.length)return null;
+ let t=W.map(w=>w===last&&W.length>1?0:6-Math.min(5,st(w.k).s));
+ let r=Math.random()*t.reduce((a,b)=>a+b,0);
+ for(let i=0;i<W.length;i++){r-=t[i];if(r<=0)return W[i]}
+ return W[0];
+}
+let V=null,VL=[],RATE=.85;
+const note=m=>{$("#note").textContent=m||""};
+const sc=v=>/Natural|Neural|Online|SunHi|Sun-Hi|InJoon|Yuna|유나|Siri|Enhanced|Premium|Google/i.test(v.name)?2:/Heami|Microsoft/i.test(v.name)?0:1;
+function fillV(){$("#vbox").hidden=!VL.length;$("#vsel").innerHTML=VL.map(v=>`<option>${v.name}</option>`).join("");if(V)$("#vsel").value=V.name}
+function loadV(){try{VL=speechSynthesis.getVoices().filter(x=>/^ko/i.test((x.lang||"").replace("_","-"))).sort((a,b)=>sc(b)-sc(a));let p="";try{p=localStorage.getItem("kv")||""}catch(e){}V=VL.find(x=>x.name===p)||VL[0]||null;fillV()}catch(e){}}
+try{loadV();speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}
+$("#vsel").onchange=e=>{V=VL.find(x=>x.name===e.target.value)||V;try{localStorage.setItem("kv",V.name)}catch(x){}say("안녕하세요")};
+$("#vrate").onchange=e=>{RATE=+e.target.value;say("안녕하세요")};
+function say(t){
+ if(!("speechSynthesis" in window)){note("Этот браузер не умеет озвучивать слова. Попробуйте Chrome или Safari.");return}
+ loadV();
+ if(!V)note("На устройстве не найден корейский голос. Android: в настройках языка и ввода добавьте корейский для синтеза речи (Speech Services by Google). iPhone: Настройки, Универсальный доступ, Устная речь, Голоса, Корейский.");
+ try{
+  speechSynthesis.cancel();
+  setTimeout(()=>{
+   const u=new SpeechSynthesisUtterance(t.replace(/\?/g,""));
+   u.lang="ko-KR";u.rate=RATE;if(V)u.voice=V;
+   u.onstart=()=>note("");
+   u.onerror=()=>note("Не удалось воспроизвести звук. Проверьте, что звук включён, и нажмите кнопку ещё раз.");
+   speechSynthesis.speak(u);
+  },80);
+ }catch(e){note("Не удалось воспроизвести звук.")}
+}
+function grade(good){
+ const x=st(cur.k);
+ if(good){x.s=Math.min(5,x.s+1);ok++}else{x.s=Math.max(0,x.s-2);x.m=1;no++}
+ save();chips();
+}
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function opts(f){
+ const W=words(),base=W.length>=6?W:ALL;
+ const bad=shuf([...new Set(base.map(w=>w[f]).filter(v=>v!==cur[f]))]).slice(0,3);
+ return shuf([cur[f],...bad]);
+}
+function next(){
+ last=cur;cur=pick();shown=false;draw();
+ if(cur&&mode=="listen")say(cur.k);
+}
+function draw(){
+ const s=$("#stage");
+ if(!cur){s.innerHTML=lesson=="m"?`<div class="big ru">Ошибок пока нет 🎉</div><p>Позанимайтесь в любом уроке: слова, в которых вы ошиблись, соберутся здесь.</p>`:"";return}
+ const sp=`<div class="row"><button class="btn ghost" data-a="say" aria-label="Прослушать">🔊 Послушать</button></div>`;
+ if(mode=="card"){
+  s.innerHTML=`<div class="big">${cur.k}</div>${sp}<div class="ans">${shown?cur.r:""}</div>`+
+  (shown?`<div class="row"><button class="btn alt" data-a="know">Знаю 👍</button><button class="btn" data-a="again">Ещё раз 🔁</button></div>`:`<div class="row"><button class="btn" data-a="flip">Показать перевод</button></div>`);
+ }else if(mode=="ko"||mode=="ru"||mode=="listen"){
+  const f=mode=="ko"?"r":"k";
+  const q=mode=="ko"?`<div class="big">${cur.k}</div>${sp}`:mode=="ru"?`<div class="big ru">${cur.r}</div>`:`<div class="big">🎧</div><div class="row"><button class="btn ghost" data-a="say">🔊 Ещё раз</button></div><p class="sub">Выберите, как это пишется</p>`;
+  s.innerHTML=q+`<div class="opts">${opts(f).map(v=>`<button class="opt" data-a="opt" data-f="${f}" data-v="${v.replace(/"/g,"&quot;")}">${v}</button>`).join("")}</div><div class="row" id="nx"></div>`;
+ }else{
+  s.innerHTML=`<div class="big ru">${cur.r}</div><input id="inp" lang="ko" autocomplete="off" autocapitalize="off" placeholder="напишите по-корейски"><div class="fb" id="fb"></div><div class="row"><button class="btn" data-a="check">Проверить</button></div>`;
+  $("#inp").focus({preventScroll:true});
+ }
+}
+$("#stage").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||!cur)return;
+ const a=b.dataset.a;
+ if(a=="say")say(cur.k);
+ else if(a=="flip"){shown=true;draw();say(cur.k)}
+ else if(a=="know"){grade(true);next()}
+ else if(a=="again"){grade(false);next()}
+ else if(a=="opt"){
+  const good=b.dataset.v===cur[b.dataset.f];
+  document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.v===cur[b.dataset.f])o.classList.add("good")});
+  if(!good)b.classList.add("bad");
+  grade(good);if(mode=="ko"||mode=="ru")say(cur.k);
+  $("#nx").innerHTML=`<button class="btn" data-a="next">Дальше</button>`;
+ }
+ else if(a=="next")next();
+ else if(a=="check")check();
+});
+const norm=s=>s.replace(/[\s?.!~]/g,"").normalize("NFC");
+function check(){
+ const i=$("#inp");if(!i||i.disabled)return;
+ const good=norm(i.value)===norm(cur.k);
+ i.disabled=true;grade(good);
+ $("#fb").className="fb "+(good?"ok":"no");
+ $("#fb").textContent=good?"Верно! "+cur.k:"Правильно: "+cur.k;
+ say(cur.k);
+ document.querySelector("[data-a=check]").outerHTML=`<button class="btn" data-a="next">Дальше</button>`;
+}
+$("#stage").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="inp")check()});
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".chip");if(!b)return;
+ if(b.dataset.l){lesson=b.dataset.l;ok=no=0;cur=null;last=null}
+ if(b.dataset.m)mode=b.dataset.m;
+ chips();next();
+});
+chips();next();
+</script>
+</body>
+</html>
